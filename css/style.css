@@ -1,3 +1,9 @@
+:root {
+  --cor-primaria: #084734;
+  --cor-secundaria: #CEF17B;
+  --cor-terciaria: #CDEDB3;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -13,4 +19,14 @@ html, body {
 #map {
   height: 100vh; 
   width: 100vw;  
+  filter: saturate(0.85) brightness(1.02);
+}
+
+.marcador-bairro {
+  width: 20px;
+  height: 20px;
+  background-color: var(--cor-secundaria);
+  border: 3px solid var(--cor-primaria);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(206, 241, 123, 0.7);
 }
