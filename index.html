@@ -25,6 +25,32 @@
       <button class="aba" data-categoria="aves">Aves</button>
     </div>
 
+    <div id="modal-animal" class="modal-overlay escondido">
+  <div class="modal-conteudo">
+    <div class="modal-cabecalho">
+      <h2 id="animal-nome-popular">Nome do Animal</h2>
+      <button id="fechar-modal-animal" class="botao-fechar">&times;</button>
+    </div>
+
+    <img id="animal-foto" src="" alt="" class="animal-foto">
+
+    <p id="animal-nome-cientifico" class="animal-cientifico"></p>
+
+    <div class="ficha-tecnica">
+      <div class="ficha-item">
+        <span class="ficha-label">Categoria</span>
+        <span id="animal-categoria" class="ficha-valor"></span>
+      </div>
+      <div class="ficha-item">
+        <span class="ficha-label">Status</span>
+        <span id="animal-status" class="ficha-valor"></span>
+      </div>
+    </div>
+
+    <p id="animal-descricao" class="animal-descricao"></p>
+  </div>
+</div>
+
     <div id="lista-animais" class="lista-animais">
       <!-- os itens vão ser inseridos pelo JS -->
     </div>
