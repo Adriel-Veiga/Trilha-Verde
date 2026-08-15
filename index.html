@@ -11,8 +11,27 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
   <div id="map"></div>
+<div id="modal-bairro" class="modal-overlay escondido">
+  <div class="modal-conteudo">
+    <div class="modal-cabecalho">
+      <h2 id="modal-titulo">Nome do Bairro</h2>
+      <button id="fechar-modal" class="botao-fechar">&times;</button>
+    </div>
+
+    <div class="modal-abas">
+      <button class="aba ativa" data-categoria="marinhos">Marinhos</button>
+      <button class="aba" data-categoria="terrestres">Terrestres</button>
+      <button class="aba" data-categoria="aves">Aves</button>
+    </div>
+
+    <div id="lista-animais" class="lista-animais">
+      <!-- os itens vão ser inseridos pelo JS -->
+    </div>
+  </div>
+</div>
+
+
 
   <!-- JS do leaflet -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

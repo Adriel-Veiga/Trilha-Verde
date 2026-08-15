@@ -30,3 +30,83 @@ html, body {
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(206, 241, 123, 0.7);
 }
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(8, 71, 52, 0.5); 
+  display: flex;
+  align-items: flex-end; 
+  justify-content: center;
+  z-index: 1000; 
+}
+
+.modal-overlay.escondido {
+  display: none;
+}
+
+.modal-conteudo {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  max-height: 75vh;
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  overflow-y: auto; 
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-cabecalho h2 {
+  color: var(--emerald-pine);
+  font-size: 1.4rem;
+}
+
+.botao-fechar {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--emerald-pine);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-abas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.aba {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 999px; 
+  background-color: var(--green-tea);
+  color: var(--emerald-pine);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.aba.ativa {
+  background-color: var(--emerald-pine);
+  color: var(--lime-glow);
+}
+
+.item-animal {
+  padding: 12px 16px;
+  background-color: var(--green-tea);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  color: var(--emerald-pine);
+  font-weight: 500;
+}
