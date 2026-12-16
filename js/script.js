@@ -106,6 +106,12 @@ const SPECIES_CATALOG = {
   }
 };
 
+const MAP_TILES = {
+  url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
+};
+
 const CATEGORY_LABELS = {
   marine: "Marinhos",
   terrestrial: "Terrestres",
@@ -181,9 +187,9 @@ function initApp() {
     zoomControl: true
   });
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
-    maxZoom: 19
+  L.tileLayer(MAP_TILES.url, {
+    attribution: MAP_TILES.attribution,
+    maxZoom: MAP_TILES.maxZoom
   }).addTo(map);
 
   const neighborhoodIcon = L.divIcon({
@@ -326,6 +332,7 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     SPECIES_CATALOG,
+    MAP_TILES,
     CATEGORY_LABELS,
     NEIGHBORHOODS,
     resolveAnimals,

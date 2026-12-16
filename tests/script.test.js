@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 
 const {
   SPECIES_CATALOG,
+  MAP_TILES,
   CATEGORY_LABELS,
   NEIGHBORHOODS,
   resolveAnimals,
@@ -52,6 +53,12 @@ test("todas as espécies do catálogo possuem dados completos", () => {
     }
     assert.match(species.photo, /^img\/.+\.(jpe?g|png|webp)$/, `${id}.photo deve apontar para uma imagem`);
   }
+});
+
+test("MAP_TILES usa provedor público do OpenStreetMap sem chave de API", () => {
+  assert.equal(MAP_TILES.url, "https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+  assert.ok(!MAP_TILES.url.includes("cartocdn"));
+  assert.match(MAP_TILES.attribution, /OpenStreetMap/);
 });
 
 test("getCategoryLabel traduz as categorias conhecidas e faz fallback", () => {
