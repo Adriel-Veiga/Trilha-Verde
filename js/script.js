@@ -1,193 +1,334 @@
-//localização dos bairros
-const bairros = [
+const SPECIES_CATALOG = {
+  camarao: {
+    popularName: "Camarão",
+    scientificName: "Litopenaeus schmitti",
+    photo: "img/camarao.jpg",
+    status: "Não ameaçada",
+    description: "Crustáceo comum em águas costeiras rasas, importante na pesca artesanal."
+  },
+  siri: {
+    popularName: "Siri",
+    scientificName: "Callinectes danae",
+    photo: "img/siri.jpg",
+    status: "Não ameaçada",
+    description: "Crustáceo encontrado em fundos arenosos e manguezais próximos à costa."
+  },
+  tatu: {
+    popularName: "Tatu",
+    scientificName: "Dasypus novemcinctus",
+    photo: "img/tatu.jpg",
+    status: "Pouco preocupante",
+    description: "Mamífero cavador, ativo à noite, comum em áreas de vegetação próximas à orla."
+  },
+  coelho: {
+    popularName: "Coelho",
+    scientificName: "Sylvilagus brasiliensis",
+    photo: "img/coelho.jpg",
+    status: "Não ameaçada",
+    description: "Mamífero herbívoro de pequeno porte, encontrado em áreas de vegetação rasteira."
+  },
+  gaivota: {
+    popularName: "Gaivota",
+    scientificName: "Larus dominicanus",
+    photo: "img/gaivota.jpg",
+    status: "Não ameaçada",
+    description: "Ave marinha comum ao longo de toda a costa, costuma seguir barcos de pesca."
+  },
+  pardal: {
+    popularName: "Pardal",
+    scientificName: "Passer domesticus",
+    photo: "img/pardal.jpg",
+    status: "Não ameaçada",
+    description: "Ave pequena, muito adaptada a áreas urbanas e residenciais."
+  },
+  tainha: {
+    popularName: "Tainha",
+    scientificName: "Mugil liza",
+    photo: "img/tainha.jpg",
+    status: "Não ameaçada",
+    description: "Peixe comum na costa brasileira, importante na pesca artesanal local."
+  },
+  corvina: {
+    popularName: "Corvina",
+    scientificName: "Micropogonias furnieri",
+    photo: "img/corvina.jpg",
+    status: "Não ameaçada",
+    description: "Espécie encontrada em águas costeiras rasas e estuários."
+  },
+  "tatu-galinha": {
+    popularName: "Tatu-galinha",
+    scientificName: "Dasypus novemcinctus",
+    photo: "img/tatu-galinha.jpg",
+    status: "Pouco preocupante",
+    description: "Mamífero noturno, cavador, encontrado em áreas de mata próximas à orla."
+  },
+  garca: {
+    popularName: "Garça-branca",
+    scientificName: "Ardea alba",
+    photo: "img/garca.jpg",
+    status: "Não ameaçada",
+    description: "Ave comum em manguezais e áreas alagadas da região."
+  },
+  robalo: {
+    popularName: "Robalo",
+    scientificName: "Centropomus undecimalis",
+    photo: "img/robalo.jpg",
+    status: "Não ameaçada",
+    description: "Peixe predador comum em estuários e águas costeiras rasas."
+  },
+  gamba: {
+    popularName: "Gambá",
+    scientificName: "Didelphis aurita",
+    photo: "img/gamba.jpg",
+    status: "Não ameaçada",
+    description: "Marsupial noturno, comum em áreas urbanas próximas a vegetação."
+  },
+  "beija-flor": {
+    popularName: "Beija-flor",
+    scientificName: "Trochilidae",
+    photo: "img/beija-flor.jpg",
+    status: "Não ameaçada",
+    description: "Ave pequena, conhecida por se alimentar do néctar de flores em voo."
+  },
+  ourico: {
+    popularName: "Ouriço",
+    scientificName: "Sphiggurus villosus",
+    photo: "img/ourico.jpg",
+    status: "Pouco preocupante",
+    description: "Mamífero de hábitos noturnos, com espinhos que servem de proteção contra predadores."
+  },
+  coruja: {
+    popularName: "Coruja-buraqueira",
+    scientificName: "Athene cunicularia",
+    photo: "img/coruja.jpg",
+    status: "Não ameaçada",
+    description: "Ave de hábitos diurnos e noturnos, costuma viver em buracos no solo."
+  }
+};
+
+const CATEGORY_LABELS = {
+  marine: "Marinhos",
+  terrestrial: "Terrestres",
+  birds: "Aves"
+};
+
+const NEIGHBORHOODS = [
   {
-    nome: "Canto do Forte",
+    name: "Canto do Forte",
     coords: [-24.0087776, -46.3962465],
-    animais: {
-      marinhos: [
-        { nomePopular: "Camarão", nomeCientifico: "Litopenaeus schmitti", foto: "img/camarao.jpg", status: "Não ameaçada", descricao: "Crustáceo comum em águas costeiras rasas, importante na pesca artesanal." },
-        { nomePopular: "Siri", nomeCientifico: "Callinectes danae", foto: "img/siri.jpg", status: "Não ameaçada", descricao: "Crustáceo encontrado em fundos arenosos e manguezais próximos à costa." }
-      ],
-      terrestres: [
-        { nomePopular: "Tatu", nomeCientifico: "Dasypus novemcinctus", foto: "img/tatu.jpg", status: "Pouco preocupante", descricao: "Mamífero cavador, ativo à noite, comum em áreas de vegetação próximas à orla." },
-        { nomePopular: "Coelho", nomeCientifico: "Sylvilagus brasiliensis", foto: "img/coelho.jpg", status: "Não ameaçada", descricao: "Mamífero herbívoro de pequeno porte, encontrado em áreas de vegetação rasteira." }
-      ],
-      aves: [
-        { nomePopular: "Gaivota", nomeCientifico: "Larus dominicanus", foto: "img/gaivota.jpg", status: "Não ameaçada", descricao: "Ave marinha comum ao longo de toda a costa, costuma seguir barcos de pesca." },
-        { nomePopular: "Pardal", nomeCientifico: "Passer domesticus", foto: "img/pardal.jpg", status: "Não ameaçada", descricao: "Ave pequena, muito adaptada a áreas urbanas e residenciais." }
-      ]
+    animals: {
+      marine: ["camarao", "siri"],
+      terrestrial: ["tatu", "coelho"],
+      birds: ["gaivota", "pardal"]
     }
   },
   {
-    nome: "Parque da Cidade",
+    name: "Parque da Cidade",
     coords: [-23.997022, -46.415542],
-    animais: {
-      marinhos: [
-        { nomePopular: "Camarão", nomeCientifico: "Litopenaeus schmitti", foto: "img/camarao.jpg", status: "Não ameaçada", descricao: "Crustáceo comum em águas costeiras rasas, importante na pesca artesanal." },
-        { nomePopular: "Siri", nomeCientifico: "Callinectes danae", foto: "img/siri.jpg", status: "Não ameaçada", descricao: "Crustáceo encontrado em fundos arenosos e manguezais próximos à costa." }
-      ],
-      terrestres: [
-        { nomePopular: "Tatu", nomeCientifico: "Dasypus novemcinctus", foto: "img/tatu.jpg", status: "Pouco preocupante", descricao: "Mamífero cavador, ativo à noite, comum em áreas de vegetação próximas à orla." },
-        { nomePopular: "Coelho", nomeCientifico: "Sylvilagus brasiliensis", foto: "img/coelho.jpg", status: "Não ameaçada", descricao: "Mamífero herbívoro de pequeno porte, encontrado em áreas de vegetação rasteira." }
-      ],
-      aves: [
-        { nomePopular: "Gaivota", nomeCientifico: "Larus dominicanus", foto: "img/gaivota.jpg", status: "Não ameaçada", descricao: "Ave marinha comum ao longo de toda a costa, costuma seguir barcos de pesca." },
-        { nomePopular: "Pardal", nomeCientifico: "Passer domesticus", foto: "img/pardal.jpg", status: "Não ameaçada", descricao: "Ave pequena, muito adaptada a áreas urbanas e residenciais." }
-      ]
+    animals: {
+      marine: ["camarao", "siri"],
+      terrestrial: ["tatu", "coelho"],
+      birds: ["gaivota", "pardal"]
     }
   },
   {
-    nome: "Boqueirão",
+    name: "Boqueirão",
     coords: [-24.0079291, -46.4136003],
-    animais: {
-      marinhos: [
-        { nomePopular: "Tainha", nomeCientifico: "Mugil liza", foto: "img/tainha.jpg", status: "Não ameaçada", descricao: "Peixe comum na costa brasileira, importante na pesca artesanal local." },
-        { nomePopular: "Corvina", nomeCientifico: "Micropogonias furnieri", foto: "img/corvina.jpg", status: "Não ameaçada", descricao: "Espécie encontrada em águas costeiras rasas e estuários." }
-      ],
-      terrestres: [
-        { nomePopular: "Tatu-galinha", nomeCientifico: "Dasypus novemcinctus", foto: "img/tatu-galinha.jpg", status: "Pouco preocupante", descricao: "Mamífero noturno, cavador, encontrado em áreas de mata próximas à orla." }
-      ],
-      aves: [
-        { nomePopular: "Garça-branca", nomeCientifico: "Ardea alba", foto: "img/garca.jpg", status: "Não ameaçada", descricao: "Ave comum em manguezais e áreas alagadas da região." }
-      ]
+    animals: {
+      marine: ["tainha", "corvina"],
+      terrestrial: ["tatu-galinha"],
+      birds: ["garca"]
     }
   },
   {
-    nome: "Guilhermina",
+    name: "Guilhermina",
     coords: [-24.0077421, -46.4225657],
-    animais: {
-      marinhos: [
-        { nomePopular: "Robalo", nomeCientifico: "Centropomus undecimalis", foto: "img/robalo.jpg", status: "Não ameaçada", descricao: "Peixe predador comum em estuários e águas costeiras rasas." }
-      ],
-      terrestres: [
-        { nomePopular: "Gambá", nomeCientifico: "Didelphis aurita", foto: "img/gamba.jpg", status: "Não ameaçada", descricao: "Marsupial noturno, comum em áreas urbanas próximas a vegetação." }
-      ],
-      aves: [
-        { nomePopular: "Beija-flor", nomeCientifico: "Trochilidae", foto: "img/beija-flor.jpg", status: "Não ameaçada", descricao: "Ave pequena, conhecida por se alimentar do néctar de flores em voo." }
-      ]
+    animals: {
+      marine: ["robalo"],
+      terrestrial: ["gamba"],
+      birds: ["beija-flor"]
     }
   },
   {
-    nome: "Real",
+    name: "Real",
     coords: [-24.06679, -46.564302],
-    animais: {
-      marinhos: [],
-      terrestres: [
-        { nomePopular: "Ouriço", nomeCientifico: "Sphiggurus villosus", foto: "img/ourico.jpg", status: "Pouco preocupante", descricao: "Mamífero de hábitos noturnos, com espinhos que servem de proteção contra predadores." }
-      ],
-      aves: [
-        { nomePopular: "Coruja-buraqueira", nomeCientifico: "Athene cunicularia", foto: "img/coruja.jpg", status: "Não ameaçada", descricao: "Ave de hábitos diurnos e noturnos, costuma viver em buracos no solo." }
-      ]
+    animals: {
+      marine: [],
+      terrestrial: ["ourico"],
+      birds: ["coruja"]
     }
   }
 ];
 
-const praiaGrandeCoords = [-24.0086, -46.4127];
-
-// começa o mapa dentro da div #map
-const map = L.map('map', {
-  center: praiaGrandeCoords,
-  zoom: 13,
-  zoomControl: true
-});
-
-// adiciona o mapa base do OpenStreetMap
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  maxZoom: 19
-}).addTo(map);
-
-//marcador
-const iconeBairro = L.divIcon({
-  className: 'marcador-bairro',
-  iconSize: [20, 20]
-});
-
-// referências aos elementos do modal de bairro
-const modal = document.getElementById('modal-bairro');
-const modalTitulo = document.getElementById('modal-titulo');
-const listaAnimais = document.getElementById('lista-animais');
-const botaoFechar = document.getElementById('fechar-modal');
-const abas = document.querySelectorAll('.aba');
-
-let bairroAtual = null;
-let categoriaAtual = 'marinhos';
-
-function abrirModal(bairro) {
-  bairroAtual = bairro;
-  categoriaAtual = 'marinhos';
-  modalTitulo.textContent = bairro.nome;
-  modal.classList.remove('escondido');
-
-  abas.forEach(a => a.classList.remove('ativa'));
-  abas[0].classList.add('ativa');
-
-  renderizarLista(categoriaAtual);
+function resolveAnimals(neighborhood, category) {
+  const speciesIds = neighborhood?.animals?.[category];
+  if (!Array.isArray(speciesIds)) {
+    return [];
+  }
+  return speciesIds.map(id => SPECIES_CATALOG[id]).filter(Boolean);
 }
 
-function renderizarLista(categoria) {
-  listaAnimais.innerHTML = '';
+function getCategoryLabel(category) {
+  return CATEGORY_LABELS[category] ?? category ?? "";
+}
 
-  const animaisDaCategoria = bairroAtual.animais[categoria];
+function initApp() {
+  const praiaGrandeCoords = [-24.0086, -46.4127];
 
-  if (animaisDaCategoria.length === 0) {
-    listaAnimais.innerHTML = '<p>Nenhum registro nessa categoria ainda.</p>';
-    return;
+  const map = L.map("map", {
+    center: praiaGrandeCoords,
+    zoom: 13,
+    zoomControl: true
+  });
+
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
+    maxZoom: 19
+  }).addTo(map);
+
+  const neighborhoodIcon = L.divIcon({
+    className: "marcador-bairro",
+    iconSize: [20, 20]
+  });
+
+  const neighborhoodModal = document.getElementById("modal-bairro");
+  const neighborhoodTitle = document.getElementById("modal-titulo");
+  const animalList = document.getElementById("lista-animais");
+  const closeNeighborhoodButton = document.getElementById("fechar-modal");
+  const tabs = document.querySelectorAll(".aba");
+
+  const animalModal = document.getElementById("modal-animal");
+  const closeAnimalButton = document.getElementById("fechar-modal-animal");
+  const animalPopularName = document.getElementById("animal-nome-popular");
+  const animalScientificName = document.getElementById("animal-nome-cientifico");
+  const animalPhoto = document.getElementById("animal-foto");
+  const animalPhotoFallback = document.getElementById("animal-foto-fallback");
+  const animalCategory = document.getElementById("animal-categoria");
+  const animalStatus = document.getElementById("animal-status");
+  const animalDescription = document.getElementById("animal-descricao");
+
+  let currentNeighborhood = null;
+  let currentCategory = "marine";
+
+  function setActiveTab(category) {
+    currentCategory = category;
+    tabs.forEach(tab => {
+      const isActive = tab.dataset.category === category;
+      tab.classList.toggle("ativa", isActive);
+      tab.setAttribute("aria-pressed", String(isActive));
+    });
   }
 
-  animaisDaCategoria.forEach(function(animal) {
-    const item = document.createElement('div');
-    item.classList.add('item-animal');
-    item.textContent = animal.nomePopular;
+  function closeAnimalProfile() {
+    animalModal.classList.add("escondido");
+    animalPhoto.removeAttribute("src");
+  }
 
-    item.addEventListener('click', function() {
-      abrirFichaAnimal(animal);
+  function closeNeighborhoodModal() {
+    closeAnimalProfile();
+    neighborhoodModal.classList.add("escondido");
+  }
+
+  function openNeighborhoodModal(neighborhood) {
+    currentNeighborhood = neighborhood;
+    neighborhoodTitle.textContent = neighborhood.name;
+    neighborhoodModal.classList.remove("escondido");
+    setActiveTab("marine");
+    renderAnimalList(currentCategory);
+  }
+
+  function renderAnimalList(category) {
+    animalList.replaceChildren();
+
+    const animals = resolveAnimals(currentNeighborhood, category);
+    if (animals.length === 0) {
+      const message = document.createElement("p");
+      message.textContent = "Nenhum registro nessa categoria ainda.";
+      animalList.appendChild(message);
+      return;
+    }
+
+    animals.forEach(animal => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.classList.add("item-animal");
+      item.textContent = animal.popularName;
+      item.addEventListener("click", function() {
+        openAnimalProfile(animal);
+      });
+      animalList.appendChild(item);
     });
+  }
 
-    listaAnimais.appendChild(item);
+  function openAnimalProfile(animal) {
+    animalPopularName.textContent = animal.popularName;
+    animalScientificName.textContent = animal.scientificName;
+    animalPhotoFallback.hidden = true;
+    animalPhoto.hidden = false;
+    animalPhoto.alt = animal.popularName;
+    animalPhoto.src = animal.photo;
+    animalCategory.textContent = getCategoryLabel(currentCategory);
+    animalStatus.textContent = animal.status;
+    animalDescription.textContent = animal.description;
+    animalModal.classList.remove("escondido");
+  }
+
+  animalPhoto.addEventListener("error", function() {
+    animalPhoto.hidden = true;
+    animalPhotoFallback.hidden = false;
+  });
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function() {
+      setActiveTab(tab.dataset.category);
+      renderAnimalList(currentCategory);
+    });
+  });
+
+  closeNeighborhoodButton.addEventListener("click", closeNeighborhoodModal);
+  closeAnimalButton.addEventListener("click", closeAnimalProfile);
+
+  neighborhoodModal.addEventListener("click", function(event) {
+    if (event.target === neighborhoodModal) {
+      closeNeighborhoodModal();
+    }
+  });
+
+  animalModal.addEventListener("click", function(event) {
+    if (event.target === animalModal) {
+      closeAnimalProfile();
+    }
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key !== "Escape") {
+      return;
+    }
+    if (!animalModal.classList.contains("escondido")) {
+      closeAnimalProfile();
+    } else if (!neighborhoodModal.classList.contains("escondido")) {
+      closeNeighborhoodModal();
+    }
+  });
+
+  NEIGHBORHOODS.forEach(neighborhood => {
+    const marker = L.marker(neighborhood.coords, { icon: neighborhoodIcon }).addTo(map);
+    marker.on("click", function() {
+      openNeighborhoodModal(neighborhood);
+    });
   });
 }
 
-// clique nas abas troca a categoria exibida
-abas.forEach(function(aba) {
-  aba.addEventListener('click', function() {
-    abas.forEach(a => a.classList.remove('ativa'));
-    aba.classList.add('ativa');
-    categoriaAtual = aba.dataset.categoria;
-    renderizarLista(categoriaAtual);
-  });
-});
-
-// fechar modal do bairro
-botaoFechar.addEventListener('click', function() {
-  modal.classList.add('escondido');
-});
-
-// referências ao modal da ficha do animal
-const modalAnimal = document.getElementById('modal-animal');
-const botaoFecharAnimal = document.getElementById('fechar-modal-animal');
-
-function abrirFichaAnimal(animal) {
-  document.getElementById('animal-nome-popular').textContent = animal.nomePopular;
-  document.getElementById('animal-nome-cientifico').textContent = animal.nomeCientifico;
-  document.getElementById('animal-foto').src = animal.foto;
-  document.getElementById('animal-foto').alt = animal.nomePopular;
-  document.getElementById('animal-categoria').textContent = categoriaAtual;
-  document.getElementById('animal-status').textContent = animal.status;
-  document.getElementById('animal-descricao').textContent = animal.descricao;
-
-  modalAnimal.classList.remove('escondido');
+if (typeof document !== "undefined") {
+  initApp();
 }
 
-botaoFecharAnimal.addEventListener('click', function() {
-  modalAnimal.classList.add('escondido');
-});
-
-// criação dos marcadores
-bairros.forEach(function(bairro) {
-  const marker = L.marker(bairro.coords, { icon: iconeBairro }).addTo(map);
-
-  marker.on('click', function() {
-    abrirModal(bairro);
-  });
-});
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    SPECIES_CATALOG,
+    CATEGORY_LABELS,
+    NEIGHBORHOODS,
+    resolveAnimals,
+    getCategoryLabel
+  };
+}

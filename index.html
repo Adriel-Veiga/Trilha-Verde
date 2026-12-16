@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trilha Verde Digital</title>
 
   <!-- CSS do leaflet -->
@@ -17,52 +17,64 @@
 </head>
 <body>
   <div id="map"></div>
-<div id="modal-bairro" class="modal-overlay escondido">
-  <div class="modal-conteudo">
-    <div class="modal-cabecalho">
-      <h2 id="modal-titulo">Nome do Bairro</h2>
-      <button id="fechar-modal" class="botao-fechar">&times;</button>
-    </div>
 
-    <div class="modal-abas">
-      <button class="aba ativa" data-categoria="marinhos">Marinhos</button>
-      <button class="aba" data-categoria="terrestres">Terrestres</button>
-      <button class="aba" data-categoria="aves">Aves</button>
-    </div>
-
-    <div id="modal-animal" class="modal-overlay escondido">
-  <div class="modal-conteudo">
-    <div class="modal-cabecalho">
-      <h2 id="animal-nome-popular">Nome do Animal</h2>
-      <button id="fechar-modal-animal" class="botao-fechar">&times;</button>
-    </div>
-
-    <img id="animal-foto" src="" alt="" class="animal-foto">
-
-    <p id="animal-nome-cientifico" class="animal-cientifico"></p>
-
-    <div class="ficha-tecnica">
-      <div class="ficha-item">
-        <span class="ficha-label">Categoria</span>
-        <span id="animal-categoria" class="ficha-valor"></span>
+  <div
+    id="modal-bairro"
+    class="modal-overlay escondido"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+  >
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 id="modal-titulo">Nome do Bairro</h2>
+        <button id="fechar-modal" class="botao-fechar" type="button" aria-label="Fechar">&times;</button>
       </div>
-      <div class="ficha-item">
-        <span class="ficha-label">Status</span>
-        <span id="animal-status" class="ficha-valor"></span>
+
+      <div class="modal-abas">
+        <button class="aba ativa" type="button" data-category="marine" aria-pressed="true">Marinhos</button>
+        <button class="aba" type="button" data-category="terrestrial" aria-pressed="false">Terrestres</button>
+        <button class="aba" type="button" data-category="birds" aria-pressed="false">Aves</button>
+      </div>
+
+      <div id="lista-animais" class="lista-animais">
+        <!-- os itens vão ser inseridos pelo JS -->
       </div>
     </div>
-
-    <p id="animal-descricao" class="animal-descricao"></p>
   </div>
-</div>
 
-    <div id="lista-animais" class="lista-animais">
-      <!-- os itens vão ser inseridos pelo JS -->
+  <div
+    id="modal-animal"
+    class="modal-overlay escondido"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="animal-nome-popular"
+  >
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 id="animal-nome-popular">Nome do Animal</h2>
+        <button id="fechar-modal-animal" class="botao-fechar" type="button" aria-label="Fechar">&times;</button>
+      </div>
+
+      <img id="animal-foto" alt="" class="animal-foto">
+      <div id="animal-foto-fallback" class="animal-foto animal-foto-fallback" hidden>Foto indisponível</div>
+
+      <p id="animal-nome-cientifico" class="animal-cientifico"></p>
+
+      <div class="ficha-tecnica">
+        <div class="ficha-item">
+          <span class="ficha-label">Categoria</span>
+          <span id="animal-categoria" class="ficha-valor"></span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Status</span>
+          <span id="animal-status" class="ficha-valor"></span>
+        </div>
+      </div>
+
+      <p id="animal-descricao" class="animal-descricao"></p>
     </div>
   </div>
-</div>
-
-
 
   <!-- JS do leaflet -->
   <script
